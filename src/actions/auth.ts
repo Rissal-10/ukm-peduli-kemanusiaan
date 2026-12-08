@@ -50,7 +50,12 @@ export async function loginAction(
     return { errors: { username: 'Username atau password salah.' }, username };
   }
 
-  await createSession(user.id);
+  await createSession({
+    id: user.id,
+    name: user.name,
+    username: user.username,
+    role: user.role,
+  });
   await setFlash('success', `Selamat datang, ${user.name}!`);
   redirect('/admin/dashboard');
 }

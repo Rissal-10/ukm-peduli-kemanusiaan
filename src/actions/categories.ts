@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth';
 import { prisma } from '@/lib/db';
@@ -42,6 +42,7 @@ export async function createCategoryAction(
   });
 
   await setFlash('success', 'Kategori berhasil dibuat.');
+  revalidateTag('categories');
   revalidatePath('/');
   revalidatePath('/admin/categories');
   revalidatePath('/admin/dashboard');
@@ -88,6 +89,7 @@ export async function updateCategoryAction(
   });
 
   await setFlash('success', 'Kategori berhasil diupdate.');
+  revalidateTag('categories');
   revalidatePath('/');
   revalidatePath(`/kategori/${existing.slug}`);
   revalidatePath(`/kategori/${slug}`);
@@ -118,6 +120,7 @@ export async function deleteCategoryAction(categoryId: number): Promise<void> {
   await prisma.category.delete({ where: { id: categoryId } });
 
   await setFlash('success', 'Kategori berhasil dihapus.');
+  revalidateTag('categories');
   revalidatePath('/');
   revalidatePath('/admin/categories');
   revalidatePath('/admin/dashboard');

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { logoutAction } from '@/actions/auth';
 import { getSessionUser } from '@/lib/auth';
 import { formatHeaderDate } from '@/lib/date';
-import { prisma } from '@/lib/db';
+import { getNavCategories } from '@/lib/categories';
 import { getFlash } from '@/lib/flash';
 import { resolvePortalAnimation } from '@/lib/portal';
 import { FlashCleaner } from './FlashCleaner';
@@ -22,10 +22,7 @@ export async function PublicShell({
 }) {
   const [user, categories, flash] = await Promise.all([
     getSessionUser(),
-    prisma.category.findMany({
-      orderBy: { name: 'asc' },
-      select: { id: true, name: true, slug: true },
-    }),
+    getNavCategories(),
     getFlash(),
   ]);
 
