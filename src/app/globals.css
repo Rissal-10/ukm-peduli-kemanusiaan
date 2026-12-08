@@ -1,0 +1,369 @@
+@import 'tailwindcss';
+
+/* Palet resmi UKM Peduli Kemanusiaan (UNESA) — primer Biru Tua #303B96 */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #ecf0f5;
+  --color-brand-100: #d6d8ea;
+  --color-brand-500: #4078c4;
+  --color-brand-600: #303b96;
+  --color-brand-700: #252d7a;
+  --color-brand-800: #1b2150;
+
+  --color-ink-900: #1b2150;
+  --color-ink-600: #445f9f;
+  --color-ink-500: #6b7280;
+  --color-surface: #ffffff;
+  --color-nav: #1b2150;
+
+  --color-ukm-merah: #fd2f31;
+  --color-ukm-langit: #68b6e4;
+  --color-ukm-oranye: #f27218;
+  --color-ukm-kuning: #fdc016;
+  --color-ukm-hijau: #5da131;
+  --color-ukm-coklat: #a27348;
+  --color-ukm-krem: #dfa66c;
+  --color-ukm-biru: #4078c4;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-ink-900 antialiased;
+  }
+
+  a {
+    @apply transition-colors duration-150;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .header-rainbow {
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      #fd2f31,
+      #68b6e4,
+      #f27218,
+      #fdc016,
+      #5da131,
+      #a27348
+    );
+  }
+
+  .section-heading {
+    @apply flex items-center gap-3 border-b-2 border-brand-600 pb-2 text-sm font-extrabold uppercase tracking-widest text-ink-900;
+  }
+
+  .section-heading::before {
+    content: '';
+    @apply h-4 w-1 shrink-0 bg-brand-600;
+  }
+
+  .badge-category {
+    @apply text-xs font-bold uppercase tracking-wide text-brand-600 hover:text-brand-500;
+  }
+
+  .badge-category-muted {
+    @apply text-[11px] font-semibold uppercase tracking-wide text-ink-500;
+  }
+
+  .card {
+    @apply bg-white;
+  }
+
+  .card-hover {
+    @apply transition hover:opacity-90;
+  }
+
+  .news-title {
+    @apply font-bold leading-snug text-ink-900 hover:text-brand-500;
+  }
+
+  .news-title-lg {
+    @apply text-xl font-extrabold leading-tight text-ink-900 md:text-2xl lg:text-3xl;
+  }
+
+  .article-content {
+    @apply text-[17px] leading-[1.75] text-ink-600;
+  }
+
+  .article-content p + p {
+    @apply mt-5;
+  }
+
+  .article-content .article-link {
+    @apply break-words;
+  }
+
+  .article-content .article-youtube iframe {
+    @apply border-0;
+  }
+
+  .article-content strong,
+  .article-content b {
+    @apply font-bold text-ink-900;
+  }
+
+  .article-content em,
+  .article-content i {
+    @apply italic;
+  }
+
+  .article-content u {
+    @apply underline;
+  }
+
+  .article-content ul {
+    @apply my-4 list-disc space-y-2 pl-6;
+  }
+
+  .article-content ol {
+    @apply my-4 list-decimal space-y-2 pl-6;
+  }
+
+  .article-content h2 {
+    @apply mt-8 text-2xl font-bold text-ink-900;
+  }
+
+  .article-content h3 {
+    @apply mt-6 text-xl font-bold text-ink-900;
+  }
+
+  .article-content a {
+    @apply text-brand-600 underline decoration-brand-600/40 underline-offset-2 hover:text-brand-700;
+  }
+
+  .article-content img {
+    @apply my-6 max-h-[500px] w-full rounded-lg object-cover;
+  }
+
+  /* Ukuran font dari Quill: inline style + kelas cadangan di halaman pembaca */
+  .article-content .article-fs-11 {
+    font-size: 11px;
+    line-height: 1.45;
+    @apply text-ink-500;
+  }
+
+  .article-content .article-fs-12 {
+    font-size: 12px;
+    line-height: 1.5;
+    @apply text-ink-500;
+  }
+
+  .article-content .article-fs-14 {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .article-content .article-fs-16 {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .article-content .article-fs-18 {
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .article-content .article-fs-20 {
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  .article-content .article-fs-24 {
+    font-size: 24px;
+    line-height: 1.45;
+    @apply font-semibold text-ink-900;
+  }
+
+  .article-content p.article-fs-11,
+  .article-content p.article-fs-12 {
+    @apply mt-2;
+  }
+
+  .article-content span[style*='font-size'],
+  .article-content p[style*='font-size'] {
+    line-height: 1.55;
+  }
+
+  .rich-editor-wrap .ql-editor img {
+    @apply my-4 max-h-80 w-auto max-w-full rounded-lg;
+  }
+
+  .rich-editor-wrap .ql-toolbar.ql-snow {
+    border: 0;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+  }
+
+  .rich-editor-wrap .ql-container.ql-snow {
+    border: 0;
+    font-family: inherit;
+  }
+
+  .rich-editor-wrap .ql-editor {
+    min-height: 260px;
+    line-height: 1.75;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-brand-600 px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center bg-ukm-merah px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:opacity-90;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center border-2 border-brand-600 px-4 py-2 text-xs font-bold uppercase tracking-wide text-brand-600 transition hover:bg-brand-600 hover:text-white;
+  }
+
+  .input-field {
+    @apply w-full border border-neutral-300 bg-white px-4 py-2.5 text-sm text-ink-900 placeholder:text-neutral-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+  }
+
+  .nav-category {
+    @apply shrink-0 whitespace-nowrap px-3 py-2 text-xs font-bold uppercase tracking-wide text-ink-900 hover:bg-brand-50 hover:text-brand-600;
+  }
+
+  .nav-category-active {
+    @apply border-b-2 border-brand-600 text-brand-600;
+  }
+
+  .popular-num {
+    @apply text-3xl font-black leading-none text-brand-100;
+  }
+
+  .thumb-placeholder {
+    @apply flex aspect-video w-full items-center justify-center bg-brand-50 text-[10px] font-bold uppercase tracking-widest text-brand-600;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Label dropdown ukuran font Quill */
+.ql-snow .ql-picker.ql-size .ql-picker-label::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item::before {
+  content: 'Normal (16px)' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value='11px']::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value='11px']::before {
+  content: '11px · Sumber/kredit' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value='12px']::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value='12px']::before {
+  content: '12px · Keterangan' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value='14px']::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value='14px']::before {
+  content: '14px' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value='18px']::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value='18px']::before {
+  content: '18px' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value='20px']::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value='20px']::before {
+  content: '20px' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value='24px']::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value='24px']::before {
+  content: '24px' !important;
+}
+
+@keyframes portal-rainbow-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-portal-anim] .portal-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-portal-anim='subtle'] .card-hover,
+  [data-portal-anim='motion'] .card-hover,
+  [data-portal-anim='expressive'] .card-hover {
+    @apply transition-transform duration-200 ease-out;
+  }
+
+  [data-portal-anim='subtle'] .card-hover:hover {
+    @apply -translate-y-0.5;
+  }
+
+  [data-portal-anim='motion'] .card-hover:hover,
+  [data-portal-anim='expressive'] .card-hover:hover {
+    @apply -translate-y-1;
+  }
+
+  [data-portal-anim='motion'] .header-rainbow,
+  [data-portal-anim='expressive'] .header-rainbow {
+    background-size: 200% 100%;
+    animation: portal-rainbow-shift 10s ease-in-out infinite alternate;
+  }
+
+  [data-portal-anim='motion'] .portal-reveal,
+  [data-portal-anim='expressive'] .portal-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.45s ease,
+      transform 0.45s ease;
+  }
+
+  [data-portal-anim='motion'] .portal-reveal.is-visible,
+  [data-portal-anim='expressive'] .portal-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  [data-portal-anim='expressive'] .portal-hero-thumb {
+    @apply overflow-hidden;
+  }
+
+  [data-portal-anim='expressive'] .portal-hero-thumb img,
+  [data-portal-anim='expressive'] .portal-hero-thumb .thumb-placeholder {
+    @apply transition-transform duration-500 ease-out;
+  }
+
+  [data-portal-anim='expressive'] .portal-hero-thumb:hover img,
+  [data-portal-anim='expressive'] .portal-hero-thumb:hover .thumb-placeholder {
+    @apply scale-[1.03];
+  }
+
+  [data-portal-anim='subtle'] .site-header.is-scrolled,
+  [data-portal-anim='motion'] .site-header.is-scrolled,
+  [data-portal-anim='expressive'] .site-header.is-scrolled {
+    @apply shadow-md;
+  }
+}
