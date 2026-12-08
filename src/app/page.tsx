@@ -23,32 +23,16 @@ export default async function HomePage({
   const params = await searchParams;
   const page = Math.max(1, Number.parseInt(params.page ?? '1', 10) || 1);
 
-  const featuredHeadlines = await prisma.article.findMany({
-    where: { status: 'published', isFeatured: true },
-    include: { category: true, user: { select: { name: true, role: true } } },
-    orderBy: { createdAt: 'desc' },
-    take: 4,
-  });
-
-  let headlines = featuredHeadlines;
-  if (headlines.length < 4) {
-    const excludeIds = headlines.map((h) => h.id);
-    const fallback = await prisma.article.findMany({
-      where: {
-        status: 'published',
-        ...(excludeIds.length > 0 ? { id: { notIn: excludeIds } } : {}),
-      },
+  const [featuredHeadlines, popular, totalArticles, articles] = await Promise.all([
+    prisma.article.findMany({
+      where: { status: 'published', isFeatured: true },
       include: { category: true, user: { select: { name: true, role: true } } },
       orderBy: { createdAt: 'desc' },
-      take: 4 - headlines.length,
-    });
-    headlines = [...headlines, ...fallback];
-  }
-
-  const [popular, totalArticles, articles] = await Promise.all([
+      take: 4,
+    }),
     prisma.article.findMany({
       where: { status: 'published' },
-      include: { category: true, user: { select: { name: true } } },
+      include: { category: true, user: { select: { name: true, role: true } } },
       orderBy: { createdAt: 'desc' },
       take: 6,
     }),
@@ -61,6 +45,13 @@ export default async function HomePage({
       take: PER_PAGE,
     }),
   ]);
+
+  let headlines = featuredHeadlines;
+  if (headlines.length < 4) {
+    const excludeIds = new Set(headlines.map((h) => h.id));
+    const fallback = popular.filter((item) => !excludeIds.has(item.id)).slice(0, 4 - headlines.length);
+    headlines = [...headlines, ...fallback];
+  }
 
   const totalPages = Math.max(1, Math.ceil(totalArticles / PER_PAGE));
   const lead = headlines[0];
