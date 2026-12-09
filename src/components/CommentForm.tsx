@@ -77,7 +77,7 @@ export function CommentForm({ articleId }: { articleId: number }) {
           />
           {state.errors?.body && <p className="mt-1 text-sm text-brand-600">{state.errors.body}</p>}
         </div>
-        <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">
+        <button type="submit" disabled={pending} className="btn-primary w-full sm:w-auto disabled:opacity-60">
           {pending ? 'Mengirim...' : 'Kirim'}
         </button>
       </form>

@@ -32,7 +32,7 @@ export default async function LoginPage() {
         <span className="text-ukm-langit">BERITA</span> UKMPK · Panel Redaksi
       </div>
       <div className="header-rainbow" aria-hidden="true" />
-      <div className="flex min-h-[calc(100vh-44px)] flex-col items-center justify-center px-4 py-12">
+      <div className="flex min-h-[calc(100vh-44px)] flex-col items-center justify-center px-4 py-8 sm:py-12">
         <div className="w-full max-w-md">
           {flash && (
             <div className="mb-4">
@@ -47,7 +47,7 @@ export default async function LoginPage() {
             </div>
           )}
 
-          <div className="border border-neutral-200 bg-white p-8 shadow-lg">
+          <div className="border border-neutral-200 bg-white p-6 shadow-lg sm:p-8">
             <div className="mb-8 flex flex-col items-center text-center">
               <UkmpkLogo size="lg" className="mb-4" />
               <h1 className="text-sm font-bold uppercase tracking-widest text-ink-900">

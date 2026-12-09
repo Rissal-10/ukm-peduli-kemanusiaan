@@ -95,20 +95,20 @@ export default async function HomePage({
                 </div>
               </article>
 
-              <aside className="space-y-5 lg:col-span-5">
+              <aside className="space-y-4 sm:space-y-5 lg:col-span-5">
                 {sideHeadlines.map((item) => (
                   <article
                     key={item.id}
-                    className="card-hover flex gap-4 border-b border-neutral-100 pb-5 last:border-0 last:pb-0"
+                    className="card-hover flex gap-3 border-b border-neutral-100 pb-4 last:border-0 last:pb-0 sm:gap-4 sm:pb-5"
                   >
                     <Link
                       href={`/artikel/${item.slug}`}
-                      className="w-[140px] shrink-0 overflow-hidden"
+                      className="w-[108px] shrink-0 overflow-hidden sm:w-[140px]"
                     >
                       <NewsThumb
                         title={item.title}
                         thumbnail={item.thumbnail}
-                        className="aspect-square h-[100px] w-full"
+                        className="aspect-square h-[82px] w-full sm:h-[100px]"
                       />
                     </Link>
                     <div className="min-w-0 flex-1">
@@ -118,7 +118,7 @@ export default async function HomePage({
                       >
                         {item.category.name}
                       </Link>
-                      <h4 className="mt-1 line-clamp-3 text-sm font-bold leading-snug">
+                      <h4 className="mt-1 line-clamp-3 break-words text-sm font-bold leading-snug">
                         <Link href={`/artikel/${item.slug}`} className="news-title">
                           {item.title}
                         </Link>
@@ -182,18 +182,18 @@ export default async function HomePage({
             <h2 className="section-heading mb-5">Terpopuler</h2>
             <ol className="space-y-0 divide-y divide-neutral-100">
               {popular.map((item, index) => (
-                <li key={item.id} className="card-hover flex gap-4 py-4 first:pt-0">
-                  <span className="popular-num w-10 shrink-0 pt-1 text-right">
+                <li key={item.id} className="card-hover flex gap-3 py-3.5 first:pt-0 sm:gap-4 sm:py-4">
+                  <span className="popular-num w-8 shrink-0 pt-0.5 text-right sm:w-10 sm:pt-1">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <Link
                       href={`/kategori/${item.category.slug}`}
                       className="badge-category-muted"
                     >
                       {item.category.name}
                     </Link>
-                    <h4 className="mt-1 line-clamp-3 text-sm font-bold leading-snug">
+                    <h4 className="mt-1 line-clamp-3 break-words text-sm font-bold leading-snug">
                       <Link href={`/artikel/${item.slug}`} className="news-title">
                         {item.title}
                       </Link>

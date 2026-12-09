@@ -43,7 +43,73 @@ export default async function AdminCommentsPage({
 
   return (
     <AdminShell title="Moderasi Komentar">
-      <div className="overflow-hidden rounded-lg bg-white shadow">
+      {/* Tampilan Kartu Mobile */}
+      <div className="divide-y rounded-lg bg-white shadow md:hidden">
+        {comments.length > 0 ? (
+          comments.map((comment) => (
+            <div key={comment.id} className="space-y-2.5 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="break-words text-sm font-semibold text-gray-900">{comment.name}</p>
+                  <p className="break-all text-xs text-gray-500">{comment.email}</p>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                    comment.isApproved
+                      ? 'bg-green-100 text-green-800'
+                      : 'bg-yellow-100 text-yellow-800'
+                  }`}
+                >
+                  {comment.isApproved ? 'Disetujui' : 'Pending'}
+                </span>
+              </div>
+              <p className="break-words text-sm text-gray-700">{comment.body}</p>
+              <p className="text-xs text-gray-500">
+                Artikel:{' '}
+                <Link
+                  href={`/artikel/${comment.article.slug}`}
+                  target="_blank"
+                  className="text-blue-600 hover:text-blue-800"
+                >
+                  {limitText(comment.article.title, 40)}
+                </Link>
+              </p>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {comment.isApproved ? (
+                  <form action={rejectCommentAction.bind(null, comment.id)} className="inline">
+                    <button
+                      type="submit"
+                      className="inline-flex min-h-[38px] items-center rounded border border-orange-200 bg-orange-50 px-3.5 text-xs font-semibold text-orange-700 hover:bg-orange-100"
+                    >
+                      Tolak
+                    </button>
+                  </form>
+                ) : (
+                  <form action={approveCommentAction.bind(null, comment.id)} className="inline">
+                    <button
+                      type="submit"
+                      className="inline-flex min-h-[38px] items-center rounded border border-green-200 bg-green-50 px-3.5 text-xs font-semibold text-green-700 hover:bg-green-100"
+                    >
+                      Setujui
+                    </button>
+                  </form>
+                )}
+                <DeleteConfirmButton
+                  itemType="komentar"
+                  itemName={limitText(comment.body, 80)}
+                  onConfirm={deleteCommentAction.bind(null, comment.id)}
+                  className="inline-flex min-h-[38px] items-center rounded border border-red-200 bg-red-50 px-3.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                />
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="px-4 py-12 text-center text-sm text-gray-500">Tidak ada komentar</div>
+        )}
+      </div>
+
+      {/* Tampilan Tabel Desktop */}
+      <div className="hidden overflow-hidden rounded-lg bg-white shadow md:block">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="border-b bg-gray-100">

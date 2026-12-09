@@ -43,21 +43,69 @@ export default async function AdminArticlesPage({
 
   return (
     <AdminShell title="Artikel">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-gray-600">
+          <p className="text-sm text-gray-600 sm:text-base">
             Mengelola artikel {user.role === 'editor' ? 'Anda' : 'sistem'}
           </p>
         </div>
         <Link
           href="/admin/articles/create"
-          className="rounded-lg bg-blue-600 px-6 py-2 text-white hover:bg-blue-700"
+          className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 sm:min-h-0 sm:w-auto sm:px-6"
         >
           ➕ Buat Artikel Baru
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-lg bg-white shadow">
+      {/* Tampilan Kartu Mobile */}
+      <div className="divide-y rounded-lg bg-white shadow md:hidden">
+        {articles.length > 0 ? (
+          articles.map((article) => (
+            <div key={article.id} className="space-y-2.5 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <Link
+                  href={`/artikel/${article.slug}`}
+                  target="_blank"
+                  className="min-w-0 break-words text-sm font-semibold text-blue-600 hover:text-blue-800"
+                >
+                  {article.title}
+                </Link>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                    article.status === 'published'
+                      ? 'bg-green-100 text-green-800'
+                      : 'bg-yellow-100 text-yellow-800'
+                  }`}
+                >
+                  {capitalize(article.status)}
+                </span>
+              </div>
+              <p className="text-xs text-gray-500">
+                {article.category.name} • {article.user.name} • {formatShortDate(article.createdAt)}
+              </p>
+              <div className="flex items-center gap-3 pt-1">
+                <Link
+                  href={`/admin/articles/${article.id}/edit`}
+                  className="inline-flex min-h-[38px] items-center rounded border border-blue-200 bg-blue-50 px-3.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                >
+                  Edit
+                </Link>
+                <DeleteConfirmButton
+                  itemType="artikel"
+                  itemName={article.title}
+                  onConfirm={deleteArticleAction.bind(null, article.id)}
+                  className="inline-flex min-h-[38px] items-center rounded border border-red-200 bg-red-50 px-3.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                />
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="px-4 py-12 text-center text-sm text-gray-500">Tidak ada artikel</div>
+        )}
+      </div>
+
+      {/* Tampilan Tabel Desktop */}
+      <div className="hidden overflow-hidden rounded-lg bg-white shadow md:block">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="border-b bg-gray-100">
