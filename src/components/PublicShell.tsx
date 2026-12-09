@@ -9,6 +9,19 @@ import { FlashCleaner } from './FlashCleaner';
 import { PortalAnimEffect } from './PortalAnimEffect';
 import { UkmpkLogo } from './UkmpkLogo';
 
+const INSTAGRAM_URL = 'https://www.instagram.com/pedulikemanusiaan.unesa/';
+const INSTAGRAM_HANDLE = '@pedulikemanusiaan.unesa';
+
+function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
 export async function PublicShell({
   children,
   activeCategorySlug,
@@ -35,8 +48,20 @@ export async function PublicShell({
 
       <div className="bg-nav text-neutral-300">
         <div className="site-container flex min-h-9 items-center justify-between gap-2 py-1.5 text-[11px] font-medium uppercase tracking-wide">
-          <span className="hidden normal-case text-ukm-krem sm:inline">UKM Peduli Kemanusiaan · UNESA</span>
-          <span className="shrink-0 normal-case text-ukm-krem sm:hidden">UKMPK</span>
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="hidden normal-case text-ukm-krem sm:inline">UKM Peduli Kemanusiaan · UNESA</span>
+            <span className="shrink-0 normal-case text-ukm-krem sm:hidden">UKMPK</span>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${INSTAGRAM_HANDLE}`}
+              className="inline-flex shrink-0 items-center gap-1.5 normal-case text-neutral-300 hover:text-ukm-langit"
+            >
+              <InstagramIcon className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">{INSTAGRAM_HANDLE}</span>
+            </a>
+          </div>
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             {user ? (
               <>
@@ -141,10 +166,19 @@ export async function PublicShell({
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-white">Redaksi</p>
               <p className="mt-3 break-all text-sm">info@ukmpk-berita.test</p>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-2 py-0.5 text-sm text-neutral-300 hover:text-ukm-langit"
+              >
+                <InstagramIcon className="h-4 w-4 shrink-0" />
+                <span>{INSTAGRAM_HANDLE}</span>
+              </a>
               {!user && (
                 <Link
                   href="/login"
-                  className="mt-2 inline-block py-1 text-sm font-bold text-ukm-langit hover:text-white"
+                  className="mt-2 block py-1 text-sm font-bold text-ukm-langit hover:text-white"
                 >
                   Masuk Admin / Editor
                 </Link>
