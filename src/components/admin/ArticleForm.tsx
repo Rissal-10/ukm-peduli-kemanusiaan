@@ -62,7 +62,7 @@ export function ArticleForm({
   };
 
   return (
-    <div className="max-w-4xl rounded-lg bg-white p-8 shadow">
+    <div className="max-w-4xl rounded-lg bg-white p-5 shadow sm:p-8">
       {state.errors?.general && (
         <div className="mb-6 rounded border border-red-400 bg-red-100 px-4 py-3 text-sm text-red-700">
           {state.errors.general}
@@ -86,7 +86,7 @@ export function ArticleForm({
             required
             autoFocus
             defaultValue={article?.title ?? ''}
-            className={`w-full rounded-lg border px-4 py-2 focus:border-blue-500 focus:outline-none ${
+            className={`min-h-[44px] w-full rounded-lg border px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm ${
               state.errors?.title ? 'border-red-500' : 'border-gray-300'
             }`}
           />
@@ -105,7 +105,7 @@ export function ArticleForm({
               name="category_id"
               required
               defaultValue={article ? String(article.categoryId) : ''}
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-gray-300 px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm"
             >
               {!isEdit && <option value="">-- Pilih Kategori --</option>}
               {categories.map((category) => (
@@ -128,7 +128,7 @@ export function ArticleForm({
               name="status"
               required
               defaultValue={article?.status ?? 'draft'}
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-gray-300 px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm"
             >
               <option value="draft">Draft</option>
               <option value="published">Dipublikasikan</option>
@@ -190,11 +190,11 @@ export function ArticleForm({
           )}
         </div>
 
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
           <button
             type="submit"
             disabled={pending}
-            className="rounded-lg bg-blue-600 px-6 py-2 text-white hover:bg-blue-700 disabled:opacity-60"
+            className="min-h-[44px] rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 sm:min-h-0 sm:py-2"
           >
             {pending
               ? 'Menyimpan...'
@@ -204,7 +204,7 @@ export function ArticleForm({
           </button>
           <Link
             href="/admin/articles"
-            className="rounded-lg bg-gray-300 px-6 py-2 text-gray-700 hover:bg-gray-400"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gray-300 px-6 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-400 sm:min-h-0 sm:py-2"
           >
             Batal
           </Link>

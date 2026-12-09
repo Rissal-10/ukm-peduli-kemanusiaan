@@ -71,16 +71,16 @@ export default async function ArticleShowPage({
 
   return (
     <PublicShell activeCategorySlug={article.category.slug} animPreview={query.anim}>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <article className="lg:col-span-8">
-          <header className="border-b border-neutral-200 pb-6">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <article className="min-w-0 lg:col-span-8">
+          <header className="border-b border-neutral-200 pb-5 sm:pb-6">
             <Link href={`/kategori/${article.category.slug}`} className="badge-category">
               {article.category.name}
             </Link>
-            <h1 className="mt-3 text-2xl font-black leading-tight text-ink-900 md:text-4xl">
+            <h1 className="mt-2.5 break-words text-2xl font-black leading-tight text-ink-900 sm:mt-3 sm:text-3xl md:text-4xl">
               {article.title}
             </h1>
-            <p className="mt-4 text-sm text-ink-500">
+            <p className="mt-3 text-xs leading-relaxed text-ink-500 sm:mt-4 sm:text-sm">
               <span className="font-semibold text-ink-900">{article.user.name}</span>
               {' · '}
               {formatArticleDateTime(article.createdAt)} WIB
@@ -137,9 +137,11 @@ export default async function ArticleShowPage({
                     key={comment.id}
                     className="border-l-2 border-brand-600 bg-white py-2 pl-4"
                   >
-                    <p className="font-bold text-ink-900">{comment.name}</p>
+                    <p className="break-words font-bold text-ink-900">{comment.name}</p>
                     <p className="text-xs text-ink-500">{diffForHumansId(comment.createdAt)}</p>
-                    <p className="mt-2 whitespace-pre-line text-sm text-ink-600">{comment.body}</p>
+                    <p className="mt-2 break-words whitespace-pre-line text-sm text-ink-600">
+                      {comment.body}
+                    </p>
                   </div>
                 ))
               ) : (

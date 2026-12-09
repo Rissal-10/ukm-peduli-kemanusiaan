@@ -46,88 +46,88 @@ export default async function AdminDashboardPage() {
   return (
     <AdminShell title="Dashboard">
       {/* Stats Grid */}
-      <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-lg bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Total Artikel</p>
-              <p className="text-3xl font-bold text-blue-600">{totalArticles}</p>
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:gap-6 lg:grid-cols-4">
+        <div className="rounded-lg bg-white p-4 shadow sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs text-gray-500 sm:text-sm">Total Artikel</p>
+              <p className="text-2xl font-bold text-blue-600 sm:text-3xl">{totalArticles}</p>
             </div>
-            <span className="text-4xl" aria-hidden="true">📰</span>
+            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">📰</span>
           </div>
         </div>
 
-        <div className="rounded-lg bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Artikel Dipublikasikan</p>
-              <p className="text-3xl font-bold text-green-600">{publishedArticles}</p>
+        <div className="rounded-lg bg-white p-4 shadow sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs text-gray-500 sm:text-sm">Artikel Dipublikasikan</p>
+              <p className="text-2xl font-bold text-green-600 sm:text-3xl">{publishedArticles}</p>
             </div>
-            <span className="text-4xl" aria-hidden="true">✅</span>
+            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">✅</span>
           </div>
         </div>
 
-        <div className="rounded-lg bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Artikel Draft</p>
-              <p className="text-3xl font-bold text-yellow-600">{draftArticles}</p>
+        <div className="rounded-lg bg-white p-4 shadow sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs text-gray-500 sm:text-sm">Artikel Draft</p>
+              <p className="text-2xl font-bold text-yellow-600 sm:text-3xl">{draftArticles}</p>
             </div>
-            <span className="text-4xl" aria-hidden="true">✏️</span>
+            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">✏️</span>
           </div>
         </div>
 
-        <div className="rounded-lg bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Kategori</p>
-              <p className="text-3xl font-bold text-purple-600">{totalCategories}</p>
+        <div className="rounded-lg bg-white p-4 shadow sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs text-gray-500 sm:text-sm">Kategori</p>
+              <p className="text-2xl font-bold text-purple-600 sm:text-3xl">{totalCategories}</p>
             </div>
-            <span className="text-4xl" aria-hidden="true">📂</span>
+            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">📂</span>
           </div>
         </div>
 
-        <div className="rounded-lg bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Total Komentar</p>
-              <p className="text-3xl font-bold text-indigo-600">{totalComments}</p>
+        <div className="rounded-lg bg-white p-4 shadow sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs text-gray-500 sm:text-sm">Total Komentar</p>
+              <p className="text-2xl font-bold text-indigo-600 sm:text-3xl">{totalComments}</p>
             </div>
-            <span className="text-4xl" aria-hidden="true">💬</span>
+            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">💬</span>
           </div>
         </div>
 
-        <div className="rounded-lg bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Komentar Pending</p>
-              <p className="text-3xl font-bold text-red-600">{pendingComments}</p>
+        <div className="rounded-lg bg-white p-4 shadow sm:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs text-gray-500 sm:text-sm">Komentar Pending</p>
+              <p className="text-2xl font-bold text-red-600 sm:text-3xl">{pendingComments}</p>
             </div>
-            <span className="text-4xl" aria-hidden="true">⏳</span>
+            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">⏳</span>
           </div>
         </div>
       </div>
 
       {/* Recent Content */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2">
         {/* Recent Articles */}
         <div className="rounded-lg bg-white shadow">
-          <div className="border-b px-6 py-4">
-            <h3 className="text-lg font-bold">📝 Artikel Terbaru</h3>
+          <div className="border-b px-4 py-3.5 sm:px-6 sm:py-4">
+            <h3 className="text-base font-bold sm:text-lg">📝 Artikel Terbaru</h3>
           </div>
           <div className="divide-y">
             {recentArticles.length > 0 ? (
               recentArticles.map((article) => (
-                <div key={article.id} className="px-6 py-4 hover:bg-gray-50">
-                  <div className="mb-1 flex items-start justify-between">
+                <div key={article.id} className="px-4 py-3.5 hover:bg-gray-50 sm:px-6 sm:py-4">
+                  <div className="mb-1 flex items-start justify-between gap-2">
                     <Link
                       href={`/admin/articles/${article.id}/edit`}
-                      className="font-medium text-blue-600 hover:text-blue-800"
+                      className="min-w-0 break-words font-medium text-blue-600 hover:text-blue-800"
                     >
                       {limitText(article.title, 30)}
                     </Link>
                     <span
-                      className={`rounded px-2 py-1 text-xs ${
+                      className={`shrink-0 rounded px-2 py-1 text-xs ${
                         article.status === 'published'
                           ? 'bg-green-100 text-green-800'
                           : 'bg-yellow-100 text-yellow-800'
@@ -136,16 +136,16 @@ export default async function AdminDashboardPage() {
                       {capitalize(article.status)}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-xs text-gray-500 sm:text-sm">
                     {article.user.name} • {formatShortDate(article.createdAt)}
                   </p>
                 </div>
               ))
             ) : (
-              <div className="px-6 py-4 text-center text-gray-500">Tidak ada artikel</div>
+              <div className="px-4 py-4 text-center text-gray-500 sm:px-6">Tidak ada artikel</div>
             )}
           </div>
-          <div className="border-t bg-gray-50 px-6 py-3">
+          <div className="border-t bg-gray-50 px-4 py-3 sm:px-6">
             <Link
               href="/admin/articles"
               className="text-sm font-medium text-blue-600 hover:text-blue-800"
@@ -157,17 +157,17 @@ export default async function AdminDashboardPage() {
 
         {/* Recent Comments */}
         <div className="rounded-lg bg-white shadow">
-          <div className="border-b px-6 py-4">
-            <h3 className="text-lg font-bold">💬 Komentar Terbaru</h3>
+          <div className="border-b px-4 py-3.5 sm:px-6 sm:py-4">
+            <h3 className="text-base font-bold sm:text-lg">💬 Komentar Terbaru</h3>
           </div>
           <div className="divide-y">
             {recentComments.length > 0 ? (
               recentComments.map((comment) => (
-                <div key={comment.id} className="px-6 py-4 hover:bg-gray-50">
-                  <div className="mb-1 flex items-start justify-between">
-                    <div className="font-medium">{comment.name}</div>
+                <div key={comment.id} className="px-4 py-3.5 hover:bg-gray-50 sm:px-6 sm:py-4">
+                  <div className="mb-1 flex items-start justify-between gap-2">
+                    <div className="min-w-0 break-words font-medium">{comment.name}</div>
                     <span
-                      className={`rounded px-2 py-1 text-xs ${
+                      className={`shrink-0 rounded px-2 py-1 text-xs ${
                         comment.isApproved
                           ? 'bg-green-100 text-green-800'
                           : 'bg-gray-100 text-gray-800'
@@ -176,17 +176,17 @@ export default async function AdminDashboardPage() {
                       {comment.isApproved ? 'Disetujui' : 'Pending'}
                     </span>
                   </div>
-                  <p className="mb-1 text-sm text-gray-700">{limitText(comment.body, 50)}</p>
+                  <p className="mb-1 break-words text-sm text-gray-700">{limitText(comment.body, 50)}</p>
                   <p className="text-xs text-gray-500">
                     Di: {limitText(comment.article.title, 30)} • {formatShortDate(comment.createdAt)}
                   </p>
                 </div>
               ))
             ) : (
-              <div className="px-6 py-4 text-center text-gray-500">Tidak ada komentar</div>
+              <div className="px-4 py-4 text-center text-gray-500 sm:px-6">Tidak ada komentar</div>
             )}
           </div>
-          <div className="border-t bg-gray-50 px-6 py-3">
+          <div className="border-t bg-gray-50 px-4 py-3 sm:px-6">
             <Link
               href="/admin/comments"
               className="text-sm font-medium text-blue-600 hover:text-blue-800"

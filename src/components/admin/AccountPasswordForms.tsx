@@ -47,9 +47,9 @@ export function AccountPasswordForms({
   }, [resetPending, resetState]);
 
   return (
-    <div className="grid max-w-4xl grid-cols-1 gap-8 lg:grid-cols-2">
+    <div className="grid max-w-4xl grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2">
       {/* Form Ganti Password Sendiri */}
-      <div className="rounded-lg bg-white p-6 shadow">
+      <div className="rounded-lg bg-white p-5 shadow sm:p-6">
         <h3 className="text-lg font-bold text-gray-800">Ganti Password Saya</h3>
         <p className="mt-1 text-sm text-gray-500">
           Minimal 8 karakter. Gunakan kombinasi huruf, angka, dan simbol agar aman.
@@ -75,7 +75,7 @@ export function AccountPasswordForms({
               name="current_password"
               required
               autoComplete="current-password"
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-gray-300 px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm"
             />
             {ownState.errors?.current_password && (
               <p className="mt-1 text-sm text-red-600">{ownState.errors.current_password}</p>
@@ -93,7 +93,7 @@ export function AccountPasswordForms({
               required
               minLength={8}
               autoComplete="new-password"
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-gray-300 px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm"
             />
             {ownState.errors?.new_password && (
               <p className="mt-1 text-sm text-red-600">{ownState.errors.new_password}</p>
@@ -114,7 +114,7 @@ export function AccountPasswordForms({
               required
               minLength={8}
               autoComplete="new-password"
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-gray-300 px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm"
             />
             {ownState.errors?.confirm_password && (
               <p className="mt-1 text-sm text-red-600">{ownState.errors.confirm_password}</p>
@@ -124,7 +124,7 @@ export function AccountPasswordForms({
           <button
             type="submit"
             disabled={ownPending}
-            className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+            className="min-h-[44px] w-full rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 sm:min-h-0 sm:w-auto sm:py-2"
           >
             {ownPending ? 'Menyimpan...' : 'Simpan Password Baru'}
           </button>
@@ -133,7 +133,7 @@ export function AccountPasswordForms({
 
       {/* Form Reset Password Akun Lain (Admin Only) */}
       {isAdmin && otherUsers.length > 0 && (
-        <div className="rounded-lg bg-white p-6 shadow">
+        <div className="rounded-lg bg-white p-5 shadow sm:p-6">
           <h3 className="text-lg font-bold text-gray-800">Ubah Password Akun Redaksi Lain</h3>
           <p className="mt-1 text-sm text-gray-500">
             Khusus admin: langsung perbarui password akun editor (atau akun lain) tanpa perlu logout.
@@ -154,7 +154,7 @@ export function AccountPasswordForms({
                 id="user_id"
                 name="user_id"
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-gray-300 px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm"
               >
                 {otherUsers.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -181,7 +181,7 @@ export function AccountPasswordForms({
                 required
                 minLength={8}
                 autoComplete="new-password"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-gray-300 px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm"
               />
               {resetState.errors?.new_password && (
                 <p className="mt-1 text-sm text-red-600">{resetState.errors.new_password}</p>
@@ -202,7 +202,7 @@ export function AccountPasswordForms({
                 required
                 minLength={8}
                 autoComplete="new-password"
-                className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-gray-300 px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm"
               />
               {resetState.errors?.confirm_password && (
                 <p className="mt-1 text-sm text-red-600">{resetState.errors.confirm_password}</p>
@@ -212,7 +212,7 @@ export function AccountPasswordForms({
             <button
               type="submit"
               disabled={resetPending}
-              className="rounded-lg bg-brand-600 px-5 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60"
+              className="min-h-[44px] w-full rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60 sm:min-h-0 sm:w-auto sm:py-2"
             >
               {resetPending ? 'Menyimpan...' : 'Update Password Akun'}
             </button>

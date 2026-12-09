@@ -28,8 +28,9 @@
 }
 
 @layer base {
+  html,
   body {
-    @apply bg-white text-ink-900 antialiased;
+    @apply overflow-x-clip bg-white text-ink-900 antialiased;
   }
 
   a {
@@ -99,7 +100,7 @@
   }
 
   .article-content {
-    @apply text-[17px] leading-[1.75] text-ink-600;
+    @apply break-words text-[15.5px] leading-[1.75] text-ink-600 sm:text-[17px];
   }
 
   .article-content p + p {
@@ -149,7 +150,7 @@
   }
 
   .article-content img {
-    @apply my-6 max-h-[500px] w-full rounded-lg object-cover;
+    @apply my-5 max-h-[500px] w-full rounded-lg object-cover sm:my-6;
   }
 
   /* Ukuran font dari Quill: inline style + kelas cadangan di halaman pembaca */
@@ -209,6 +210,14 @@
     border: 0;
     border-bottom: 1px solid #e5e7eb;
     background: #f9fafb;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 8px;
+  }
+
+  .rich-editor-wrap .ql-toolbar.ql-snow .ql-formats {
+    margin-right: 8px;
   }
 
   .rich-editor-wrap .ql-container.ql-snow {
@@ -222,23 +231,23 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center bg-brand-600 px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+    @apply inline-flex min-h-[44px] items-center justify-center bg-brand-600 px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 sm:min-h-0;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center bg-ukm-merah px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:opacity-90;
+    @apply inline-flex min-h-[44px] items-center justify-center bg-ukm-merah px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition hover:opacity-90 sm:min-h-0;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center border-2 border-brand-600 px-4 py-2 text-xs font-bold uppercase tracking-wide text-brand-600 transition hover:bg-brand-600 hover:text-white;
+    @apply inline-flex min-h-[40px] items-center justify-center border-2 border-brand-600 px-4 py-2 text-xs font-bold uppercase tracking-wide text-brand-600 transition hover:bg-brand-600 hover:text-white sm:min-h-0;
   }
 
   .input-field {
-    @apply w-full border border-neutral-300 bg-white px-4 py-2.5 text-sm text-ink-900 placeholder:text-neutral-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+    @apply min-h-[44px] w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-base text-ink-900 placeholder:text-neutral-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30 sm:min-h-0 sm:px-4 sm:text-sm;
   }
 
   .nav-category {
-    @apply shrink-0 whitespace-nowrap px-3 py-2 text-xs font-bold uppercase tracking-wide text-ink-900 hover:bg-brand-50 hover:text-brand-600;
+    @apply inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap px-3 py-2 text-xs font-bold uppercase tracking-wide text-ink-900 hover:bg-brand-50 hover:text-brand-600 sm:min-h-0;
   }
 
   .nav-category-active {
@@ -246,7 +255,7 @@
   }
 
   .popular-num {
-    @apply text-3xl font-black leading-none text-brand-100;
+    @apply text-2xl font-black leading-none text-brand-100 sm:text-3xl;
   }
 
   .thumb-placeholder {

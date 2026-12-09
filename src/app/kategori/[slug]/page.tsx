@@ -64,9 +64,9 @@ export default async function CategoryPage({
   return (
     <PublicShell activeCategorySlug={category.slug} animPreview={query.anim}>
       <div className="space-y-8">
-        <header className="border-b-2 border-brand-600 bg-brand-50 px-5 py-6 md:px-8">
+        <header className="border-b-2 border-brand-600 bg-brand-50 px-4 py-5 sm:px-5 sm:py-6 md:px-8">
           <p className="text-xs font-bold uppercase tracking-widest text-brand-600">Kategori</p>
-          <h1 className="mt-1 text-3xl font-black uppercase text-ink-900 md:text-4xl">
+          <h1 className="mt-1 break-words text-2xl font-black uppercase text-ink-900 sm:text-3xl md:text-4xl">
             {category.name}
           </h1>
           <p className="mt-2 text-sm text-ink-500">{totalArticles} artikel</p>

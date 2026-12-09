@@ -20,7 +20,7 @@ export function CategoryForm({
   const [state, formAction, pending] = useActionState(action, initialState);
 
   return (
-    <div className="max-w-2xl rounded-lg bg-white p-8 shadow">
+    <div className="max-w-2xl rounded-lg bg-white p-5 shadow sm:p-8">
       <form action={formAction} className="space-y-6">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm font-medium text-gray-700">
@@ -33,7 +33,7 @@ export function CategoryForm({
             required
             autoFocus
             defaultValue={category?.name ?? ''}
-            className={`w-full rounded-lg border px-4 py-2 focus:border-blue-500 focus:outline-none ${
+            className={`min-h-[44px] w-full rounded-lg border px-4 py-2 text-base focus:border-blue-500 focus:outline-none sm:min-h-0 sm:text-sm ${
               state.errors?.name ? 'border-red-500' : 'border-gray-300'
             }`}
           />
@@ -42,11 +42,11 @@ export function CategoryForm({
           )}
         </div>
 
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
           <button
             type="submit"
             disabled={pending}
-            className="rounded-lg bg-blue-600 px-6 py-2 text-white hover:bg-blue-700 disabled:opacity-60"
+            className="min-h-[44px] rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 sm:min-h-0 sm:py-2"
           >
             {pending
               ? 'Menyimpan...'
@@ -56,7 +56,7 @@ export function CategoryForm({
           </button>
           <Link
             href="/admin/categories"
-            className="rounded-lg bg-gray-300 px-6 py-2 text-gray-700 hover:bg-gray-400"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gray-300 px-6 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-400 sm:min-h-0 sm:py-2"
           >
             Batal
           </Link>
