@@ -70,6 +70,16 @@ export function AdminSidebar({ role }: { role: 'admin' | 'editor' }) {
             Komentar
           </Link>
         </li>
+        <li>
+          <Link
+            href="/admin/account"
+            className={`block rounded px-4 py-2 hover:bg-gray-700 ${
+              isActive('/admin/account') ? 'bg-gray-700' : ''
+            }`}
+          >
+            Akun &amp; Password
+          </Link>
+        </li>
         <li className="mt-4 border-t border-gray-700 pt-4">
           <form action={logoutAction}>
             <button
