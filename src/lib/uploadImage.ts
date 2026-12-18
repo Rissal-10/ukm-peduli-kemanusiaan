@@ -32,11 +32,15 @@ export async function compressImageFile(fileAsli: File): Promise<File> {
 /**
  * Mengompres 1 gambar di browser lalu mengunggahnya ke Cloudflare R2 lewat /api/upload.
  */
-export async function uploadSatuGambarKeR2(fileAsli: File): Promise<string> {
+export async function uploadSatuGambarKeR2(
+  fileAsli: File,
+  folder: 'articles' | 'articles/content' = 'articles/content'
+): Promise<string> {
   const fileKompres = await compressImageFile(fileAsli);
 
   const formData = new FormData();
   formData.append('file', fileKompres, fileKompres.name);
+  formData.append('folder', folder);
 
   const res = await fetch('/api/upload', {
     method: 'POST',
@@ -53,19 +57,4 @@ export async function uploadSatuGambarKeR2(fileAsli: File): Promise<string> {
   }
 
   return data.url;
-}
-
-/**
- * Mengunggah maksimal 3 gambar sekaligus (berurutan agar ringan & aman dari limit Vercel).
- */
-export async function uploadBanyakGambarKeR2(files: File[]): Promise<string[]> {
-  if (files.length > MAX_IMAGES_PER_ARTICLE) {
-    throw new Error('Maksimal hanya 3 gambar per berita.');
-  }
-
-  const urls: string[] = [];
-  for (const file of files) {
-    urls.push(await uploadSatuGambarKeR2(file));
-  }
-  return urls;
 }

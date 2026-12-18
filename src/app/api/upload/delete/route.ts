@@ -5,7 +5,7 @@ import { isR2Configured, R2_BUCKET_NAME, R2_PUBLIC_URL, r2Client } from '@/lib/r
 
 export async function POST(request: Request) {
   const user = await getSessionUser();
-  if (!user || (user.role !== 'admin' && user.role !== 'editor')) {
+  if (!user || user.role !== 'admin') {
     return NextResponse.json({ error: 'Akses ditolak.' }, { status: 403 });
   }
 

@@ -13,8 +13,15 @@ import { generateUniqueArticleSlug } from '@/lib/slug';
 function isTrustedUploadUrl(url: string): boolean {
   if (!url) return false;
   if (url.startsWith('/api/media/')) return true;
-  if (url.includes('.public.blob.vercel-storage.com/')) return true;
   if (R2_PUBLIC_URL && url.startsWith(`${R2_PUBLIC_URL}/`)) return true;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.public.blob.vercel-storage.com')) {
+      return true;
+    }
+  } catch {
+    // URL tidak valid
+  }
   return false;
 }
 
@@ -22,7 +29,9 @@ function extractR2UrlsFromHtml(html: string): string[] {
   if (!R2_PUBLIC_URL) return [];
   const matches = html.match(new RegExp(`https?:\\/\\/[^"'\\s<>]+`, 'g')) ?? [];
   const prefix = `${R2_PUBLIC_URL}/`;
-  return Array.from(new Set(matches.filter((u) => u.startsWith(prefix))));
+  return Array.from(
+    new Set(matches.filter((u) => u.startsWith(prefix)).map((u) => u.replace(/[),.;]+$/, '')))
+  );
 }
 
 export type ArticleFormState = {
@@ -198,20 +207,6 @@ export async function updateArticleAction(
     return { errors };
   }
 
-  if (newThumbnailUrl && existing.thumbnail && newThumbnailUrl !== existing.thumbnail) {
-    await deleteImageUrl(existing.thumbnail);
-  }
-
-  const oldContent = existing.content;
-  if ('content' in prepared) {
-    const removedContentImages = extractR2UrlsFromHtml(oldContent).filter(
-      (u) => !prepared.content.includes(u)
-    );
-    for (const url of removedContentImages) {
-      await deleteImageUrl(url);
-    }
-  }
-
   await prisma.article.update({
     where: { id: articleId },
     data: {
@@ -223,6 +218,20 @@ export async function updateArticleAction(
       ...(newThumbnailUrl ? { thumbnail: newThumbnailUrl } : {}),
     },
   });
+
+  // Bersihkan file lama setelah update database berhasil agar gambar tidak hilang jika update gagal
+  if (newThumbnailUrl && existing.thumbnail && newThumbnailUrl !== existing.thumbnail) {
+    await deleteImageUrl(existing.thumbnail);
+  }
+
+  if ('content' in prepared) {
+    const removedContentImages = extractR2UrlsFromHtml(existing.content).filter(
+      (u) => !prepared.content.includes(u)
+    );
+    for (const url of removedContentImages) {
+      await deleteImageUrl(url);
+    }
+  }
 
   await setFlash('success', 'Artikel berhasil diupdate.');
   revalidatePath('/');
@@ -251,14 +260,15 @@ export async function deleteArticleAction(articleId: number): Promise<void> {
     return;
   }
 
+  await prisma.article.delete({ where: { id: articleId } });
+
+  // Bersihkan file setelah artikel terhapus agar tidak ada gambar yang hilang jika delete gagal
   if (existing.thumbnail) {
     await deleteImageUrl(existing.thumbnail);
   }
   for (const url of extractR2UrlsFromHtml(existing.content)) {
     await deleteImageUrl(url);
   }
-
-  await prisma.article.delete({ where: { id: articleId } });
 
   await setFlash('success', 'Artikel berhasil dihapus.');
   revalidatePath('/');

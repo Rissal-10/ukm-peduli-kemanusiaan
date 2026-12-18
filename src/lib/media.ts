@@ -7,6 +7,13 @@ const MAX_FILE_SIZE = 3 * 1024 * 1024; // 3MB
 
 const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
 
+const EXT_BY_MIME: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/gif': 'gif',
+  'image/webp': 'webp',
+};
+
 function detectImageMime(buffer: Buffer): string | null {
   if (buffer.length < 12) return null;
   if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
@@ -64,8 +71,12 @@ export async function uploadImageFile(
   if (isR2Configured && r2Client && R2_BUCKET_NAME && R2_PUBLIC_URL) {
     const now = new Date();
     const keyFolder = `berita/${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}`;
-    const r2SafeName = (file.name || 'image').replace(/[^a-zA-Z0-9.-]/g, '-').toLowerCase();
-    const key = `${keyFolder}/${Date.now()}-${r2SafeName}`;
+    const baseName = (file.name || 'image')
+      .replace(/\.[^/.]+$/, '')
+      .replace(/[^a-zA-Z0-9.-]/g, '-')
+      .toLowerCase() || 'image';
+    const ext = EXT_BY_MIME[detectedMime] ?? 'bin';
+    const key = `${keyFolder}/${Date.now()}-${baseName}.${ext}`;
 
     await r2Client.send(
       new PutObjectCommand({

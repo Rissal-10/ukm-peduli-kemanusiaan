@@ -46,6 +46,7 @@ export function ArticleForm({
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (busy) return;
     const form = event.currentTarget;
 
     const quill = window.__ukmpkQuill;
@@ -75,7 +76,7 @@ export function ArticleForm({
     if (file) {
       try {
         setUploading(true);
-        const url = await uploadSatuGambarKeR2(file);
+        const url = await uploadSatuGambarKeR2(file, 'articles');
         if (thumbnailUrlInput) thumbnailUrlInput.value = url;
         // Kosongkan input file agar server action tidak mengunggah ulang
         if (thumbnailInput) thumbnailInput.value = '';

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { uploadSatuGambarKeR2 } from '@/lib/uploadImage';
+import { MAX_IMAGES_PER_ARTICLE, uploadSatuGambarKeR2 } from '@/lib/uploadImage';
 
 type QuillInstance = {
   root: HTMLElement;
@@ -157,7 +157,7 @@ export function RichEditor({
 
             // Batas: maksimal 3 gambar di dalam isi artikel (sesuai panduan UKM)
             const currentImages = quill.root.querySelectorAll('img').length;
-            if (currentImages >= 3) {
+            if (currentImages >= MAX_IMAGES_PER_ARTICLE) {
               alert('Maksimal 3 gambar di dalam isi artikel. Hapus gambar lama sebelum menambah yang baru.');
               return;
             }
