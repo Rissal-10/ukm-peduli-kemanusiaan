@@ -6,8 +6,24 @@ import { requireAuth } from '@/lib/auth';
 import { prisma } from '@/lib/db';
 import { setFlash } from '@/lib/flash';
 import { deleteImageUrl, uploadImageFile } from '@/lib/media';
+import { R2_PUBLIC_URL } from '@/lib/r2';
 import { prepareArticleContent } from '@/lib/rich-html-sanitizer';
 import { generateUniqueArticleSlug } from '@/lib/slug';
+
+function isTrustedUploadUrl(url: string): boolean {
+  if (!url) return false;
+  if (url.startsWith('/api/media/')) return true;
+  if (url.includes('.public.blob.vercel-storage.com/')) return true;
+  if (R2_PUBLIC_URL && url.startsWith(`${R2_PUBLIC_URL}/`)) return true;
+  return false;
+}
+
+function extractR2UrlsFromHtml(html: string): string[] {
+  if (!R2_PUBLIC_URL) return [];
+  const matches = html.match(new RegExp(`https?:\\/\\/[^"'\\s<>]+`, 'g')) ?? [];
+  const prefix = `${R2_PUBLIC_URL}/`;
+  return Array.from(new Set(matches.filter((u) => u.startsWith(prefix))));
+}
 
 export type ArticleFormState = {
   errors?: {
@@ -32,6 +48,7 @@ export async function createArticleAction(
   const isFeatured = formData.get('is_featured') === '1' || formData.get('is_featured') === 'on';
   const rawContent = String(formData.get('content') ?? '');
   const thumbnailFile = formData.get('thumbnail');
+  const thumbnailUrlInput = String(formData.get('thumbnail_url') ?? '').trim();
 
   const errors: ArticleFormState['errors'] = {};
   if (!title) {
@@ -60,8 +77,14 @@ export async function createArticleAction(
   }
 
   let thumbnailUrl: string | null = null;
-  if (thumbnailFile instanceof File && thumbnailFile.size > 0) {
-    const uploaded = await uploadImageFile(thumbnailFile, 'articles', { allowWebp: false });
+  if (thumbnailUrlInput) {
+    if (isTrustedUploadUrl(thumbnailUrlInput)) {
+      thumbnailUrl = thumbnailUrlInput;
+    } else {
+      errors.thumbnail = 'URL thumbnail tidak valid.';
+    }
+  } else if (thumbnailFile instanceof File && thumbnailFile.size > 0) {
+    const uploaded = await uploadImageFile(thumbnailFile, 'articles');
     if ('error' in uploaded) {
       errors.thumbnail = uploaded.error;
     } else {
@@ -124,6 +147,7 @@ export async function updateArticleAction(
   const isFeatured = formData.get('is_featured') === '1' || formData.get('is_featured') === 'on';
   const rawContent = String(formData.get('content') ?? '');
   const thumbnailFile = formData.get('thumbnail');
+  const thumbnailUrlInput = String(formData.get('thumbnail_url') ?? '').trim();
 
   const errors: ArticleFormState['errors'] = {};
   if (!title) {
@@ -152,8 +176,14 @@ export async function updateArticleAction(
   }
 
   let newThumbnailUrl: string | undefined;
-  if (thumbnailFile instanceof File && thumbnailFile.size > 0) {
-    const uploaded = await uploadImageFile(thumbnailFile, 'articles', { allowWebp: false });
+  if (thumbnailUrlInput) {
+    if (isTrustedUploadUrl(thumbnailUrlInput)) {
+      newThumbnailUrl = thumbnailUrlInput;
+    } else {
+      errors.thumbnail = 'URL thumbnail tidak valid.';
+    }
+  } else if (thumbnailFile instanceof File && thumbnailFile.size > 0) {
+    const uploaded = await uploadImageFile(thumbnailFile, 'articles');
     if ('error' in uploaded) {
       errors.thumbnail = uploaded.error;
     } else {
@@ -162,14 +192,24 @@ export async function updateArticleAction(
   }
 
   if (Object.keys(errors).length > 0 || 'error' in prepared) {
-    if (newThumbnailUrl) {
+    if (newThumbnailUrl && newThumbnailUrl !== existing.thumbnail) {
       await deleteImageUrl(newThumbnailUrl);
     }
     return { errors };
   }
 
-  if (newThumbnailUrl && existing.thumbnail) {
+  if (newThumbnailUrl && existing.thumbnail && newThumbnailUrl !== existing.thumbnail) {
     await deleteImageUrl(existing.thumbnail);
+  }
+
+  const oldContent = existing.content;
+  if ('content' in prepared) {
+    const removedContentImages = extractR2UrlsFromHtml(oldContent).filter(
+      (u) => !prepared.content.includes(u)
+    );
+    for (const url of removedContentImages) {
+      await deleteImageUrl(url);
+    }
   }
 
   await prisma.article.update({
@@ -213,6 +253,9 @@ export async function deleteArticleAction(articleId: number): Promise<void> {
 
   if (existing.thumbnail) {
     await deleteImageUrl(existing.thumbnail);
+  }
+  for (const url of extractR2UrlsFromHtml(existing.content)) {
+    await deleteImageUrl(url);
   }
 
   await prisma.article.delete({ where: { id: articleId } });

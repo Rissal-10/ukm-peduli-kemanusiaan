@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { uploadSatuGambarKeR2 } from '@/lib/uploadImage';
 
 type QuillInstance = {
   root: HTMLElement;
@@ -154,26 +155,27 @@ export function RichEditor({
             const file = input.files?.[0];
             if (!file) return;
 
+            // Batas: maksimal 3 gambar di dalam isi artikel (sesuai panduan UKM)
+            const currentImages = quill.root.querySelectorAll('img').length;
+            if (currentImages >= 3) {
+              alert('Maksimal 3 gambar di dalam isi artikel. Hapus gambar lama sebelum menambah yang baru.');
+              return;
+            }
+
             const range = quill.getSelection(true);
             const index = range ? range.index : quill.getLength();
-            const formData = new FormData();
-            formData.append('image', file);
 
             try {
-              const res = await fetch('/api/admin/articles/content-images', {
-                method: 'POST',
-                body: formData,
-                credentials: 'same-origin',
-              });
-              if (!res.ok) throw new Error('upload failed');
-              const data = (await res.json()) as { url?: string };
-              if (!data.url) throw new Error('invalid response');
-
-              quill.insertEmbed(index, 'image', data.url);
+              const url = await uploadSatuGambarKeR2(file);
+              quill.insertEmbed(index, 'image', url);
               quill.setSelection(index + 1);
               sync();
-            } catch {
-              alert('Gagal mengunggah gambar. Format JPEG/PNG/GIF/WebP, maksimal 2MB.');
+            } catch (err) {
+              alert(
+                err instanceof Error
+                  ? err.message
+                  : 'Gagal mengunggah gambar. Format JPEG/PNG/GIF/WebP, maksimal 3MB.'
+              );
             }
           };
           input.click();
@@ -217,7 +219,7 @@ export function RichEditor({
       <p className="mt-2 text-sm text-gray-500">
         Toolbar: <strong>ukuran font</strong> (11–12px untuk sumber/keterangan gambar), tebal,
         miring, garis bawah, list, tautan, dan <strong>gambar</strong> (ikon foto). Untuk YouTube,
-        paste link di baris terpisah. Gambar: JPEG/PNG/GIF/WebP, maks. 2MB.
+        paste link di baris terpisah. Gambar: JPEG/PNG/GIF/WebP, maks. 3MB (otomatis dikompres ke WebP).
       </p>
     </div>
   );

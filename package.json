@@ -14,9 +14,11 @@
     "test:lib": "tsx scripts/verify-lib.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1193.0",
     "@prisma/client": "^6.6.0",
     "@vercel/blob": "^1.1.0",
     "bcryptjs": "^3.0.2",
+    "browser-image-compression": "^2.0.2",
     "cheerio": "^1.0.0",
     "next": "^15.3.1",
     "react": "^19.1.0",

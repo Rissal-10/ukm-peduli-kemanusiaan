@@ -7,3 +7,6 @@ out/
 .vercel/
 *.tsbuildinfo
 next-env.d.ts
+# Panduan berisi kredensial asli — jangan di-push ke repo publik
+panduan_lengkap_migrasi_storage_supabase_ke_cloudflare_r2.md
+panduan-migrasi-r2.md

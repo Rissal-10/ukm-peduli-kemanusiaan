@@ -1,15 +1,11 @@
+import { DeleteObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import { del, put } from '@vercel/blob';
 import { prisma } from './db';
+import { isR2Configured, R2_BUCKET_NAME, R2_PUBLIC_URL, r2Client } from './r2';
 
-const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
+const MAX_FILE_SIZE = 3 * 1024 * 1024; // 3MB
 
-const MIME_BY_EXT: Record<string, string> = {
-  jpg: 'image/jpeg',
-  jpeg: 'image/jpeg',
-  png: 'image/png',
-  gif: 'image/gif',
-  webp: 'image/webp',
-};
+const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
 
 function detectImageMime(buffer: Buffer): string | null {
   if (buffer.length < 12) return null;
@@ -43,39 +39,48 @@ function detectImageMime(buffer: Buffer): string | null {
 
 export async function uploadImageFile(
   file: File,
-  folder: 'articles' | 'articles/content',
-  options?: { allowWebp?: boolean }
-): Promise<{ url: string } | { error: string }> {
-  const allowWebp = options?.allowWebp ?? false;
-  const allowedMimes = allowWebp
-    ? ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
-    : ['image/jpeg', 'image/png', 'image/gif'];
-
+  folder: 'articles' | 'articles/content'
+): Promise<{ url: string; key?: string } | { error: string }> {
   if (file.size === 0) {
     return { error: 'File gambar kosong.' };
   }
   if (file.size > MAX_FILE_SIZE) {
-    return { error: 'Ukuran gambar maksimal 2MB.' };
+    return { error: 'Ukuran gambar maksimal 3MB.' };
   }
 
   const arrayBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(arrayBuffer);
   const detectedMime = detectImageMime(buffer);
 
-  if (!detectedMime || !allowedMimes.includes(detectedMime)) {
-    const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
-    const fallbackMime = MIME_BY_EXT[ext];
-    if (!fallbackMime || !allowedMimes.includes(fallbackMime) || !detectedMime) {
-      return {
-        error: allowWebp
-          ? 'Format gambar tidak didukung. Gunakan JPEG, PNG, GIF, atau WebP.'
-          : 'Format gambar tidak didukung. Gunakan JPEG, PNG, JPG, atau GIF.',
-      };
-    }
+  if (!detectedMime || !ALLOWED_MIMES.includes(detectedMime)) {
+    return {
+      error: 'Format gambar tidak didukung. Gunakan JPEG, PNG, GIF, atau WebP.',
+    };
   }
 
   const safeName = (file.name || 'image').replace(/[^a-zA-Z0-9._-]/g, '_');
 
+  // 1. Cloudflare R2 (penyimpanan utama)
+  if (isR2Configured && r2Client && R2_BUCKET_NAME && R2_PUBLIC_URL) {
+    const now = new Date();
+    const keyFolder = `berita/${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const r2SafeName = (file.name || 'image').replace(/[^a-zA-Z0-9.-]/g, '-').toLowerCase();
+    const key = `${keyFolder}/${Date.now()}-${r2SafeName}`;
+
+    await r2Client.send(
+      new PutObjectCommand({
+        Bucket: R2_BUCKET_NAME,
+        Key: key,
+        Body: buffer,
+        ContentType: detectedMime,
+        CacheControl: 'public, max-age=31536000, immutable',
+      })
+    );
+
+    return { url: `${R2_PUBLIC_URL}/${key}`, key };
+  }
+
+  // 2. Fallback Vercel Blob jika token tersedia
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const blob = await put(`${folder}/${Date.now()}-${safeName}`, buffer, {
       access: 'public',
@@ -84,7 +89,7 @@ export async function uploadImageFile(
     return { url: blob.url };
   }
 
-  // Fallback permanen di PostgreSQL jika BLOB_READ_WRITE_TOKEN belum dikonfigurasi
+  // 3. Fallback permanen di PostgreSQL jika R2 & Blob belum dikonfigurasi
   const asset = await prisma.mediaAsset.create({
     data: {
       filename: safeName,
@@ -108,20 +113,19 @@ export async function deleteImageUrl(url: string | null | undefined): Promise<vo
     return;
   }
 
+  if (isR2Configured && r2Client && R2_PUBLIC_URL && url.startsWith(`${R2_PUBLIC_URL}/`)) {
+    const key = url.slice(R2_PUBLIC_URL.length + 1);
+    if (key) {
+      await r2Client
+        .send(new DeleteObjectCommand({ Bucket: R2_BUCKET_NAME, Key: key }))
+        .catch(() => {});
+    }
+    return;
+  }
+
   if (process.env.BLOB_READ_WRITE_TOKEN && url.includes('.public.blob.vercel-storage.com/')) {
     await del(url).catch(() => {});
   }
 }
 
-export function resolveThumbnailUrl(thumbnail: string | null | undefined): string | null {
-  if (!thumbnail) return null;
-  if (
-    thumbnail.startsWith('/') ||
-    thumbnail.startsWith('http://') ||
-    thumbnail.startsWith('https://') ||
-    thumbnail.startsWith('data:image/')
-  ) {
-    return thumbnail;
-  }
-  return `/storage/${thumbnail}`;
-}
+export { resolveImageUrl as resolveThumbnailUrl } from './image-url';

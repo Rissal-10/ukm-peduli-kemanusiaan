@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
+import { startTransition, useActionState, useState } from 'react';
 import {
   createArticleAction,
   updateArticleAction,
   type ArticleFormState,
 } from '@/actions/articles';
-import { resolveThumbnailUrl } from '@/lib/media';
+import { resolveImageUrl as resolveThumbnailUrl } from '@/lib/image-url';
+import { uploadSatuGambarKeR2 } from '@/lib/uploadImage';
 import { RichEditor } from './RichEditor';
 
 type CategoryOption = {
@@ -38,27 +39,59 @@ export function ArticleForm({
   const action = article ? updateArticleAction.bind(null, article.id) : createArticleAction;
   const [state, formAction, pending] = useActionState(action, initialState);
   const [contentHtml, setContentHtml] = useState(article?.content ?? '');
+  const [uploading, setUploading] = useState(false);
 
   const currentThumb = resolveThumbnailUrl(article?.thumbnail);
+  const busy = pending || uploading;
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+
     const quill = window.__ukmpkQuill;
     if (quill) {
       const html = quill.root.innerHTML;
       const plain = quill.getText().trim();
       const hasImage = /<img\b/i.test(html);
       if (plain.length < 10 && !hasImage) {
-        event.preventDefault();
         alert('Isi artikel minimal 10 karakter (atau sisipkan gambar).');
         quill.focus();
         return;
       }
       if ((plain !== '' || hasImage) && html !== '<p><br></p>') {
         setContentHtml(html);
-        const hiddenInput = event.currentTarget.elements.namedItem('content') as HTMLInputElement | null;
+        const hiddenInput = form.elements.namedItem('content') as HTMLInputElement | null;
         if (hiddenInput) hiddenInput.value = html;
       }
     }
+
+    const thumbnailInput = form.elements.namedItem('thumbnail') as HTMLInputElement | null;
+    const thumbnailUrlInput = form.elements.namedItem('thumbnail_url') as HTMLInputElement | null;
+    const file = thumbnailInput?.files?.[0];
+
+    if (thumbnailUrlInput) thumbnailUrlInput.value = '';
+
+    // Upload thumbnail langsung dari browser (kompres WebP) sebelum submit server action
+    if (file) {
+      try {
+        setUploading(true);
+        const url = await uploadSatuGambarKeR2(file);
+        if (thumbnailUrlInput) thumbnailUrlInput.value = url;
+        // Kosongkan input file agar server action tidak mengunggah ulang
+        if (thumbnailInput) thumbnailInput.value = '';
+      } catch (err) {
+        alert(err instanceof Error ? err.message : 'Gagal mengunggah gambar thumbnail.');
+        setUploading(false);
+        return;
+      } finally {
+        setUploading(false);
+      }
+    }
+
+    const formData = new FormData(form);
+    startTransition(() => {
+      formAction(formData);
+    });
   };
 
   return (
@@ -168,14 +201,17 @@ export function ArticleForm({
               />
             </div>
           )}
+          <input type="hidden" name="thumbnail_url" defaultValue="" />
           <input
             type="file"
             id="thumbnail"
             name="thumbnail"
-            accept="image/jpeg,image/png,image/gif"
+            accept="image/jpeg,image/png,image/gif,image/webp"
             className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
           />
-          <p className="mt-1 text-sm text-gray-500">Format: JPEG, PNG, JPG, GIF. Max: 2MB</p>
+          <p className="mt-1 text-sm text-gray-500">
+            Format: JPEG, PNG, GIF, WebP. Maks. 3MB — otomatis dikompres ke WebP sebelum diunggah ke Cloudflare R2.
+          </p>
           {state.errors?.thumbnail && (
             <p className="mt-1 text-sm text-red-600">{state.errors.thumbnail}</p>
           )}
@@ -193,14 +229,16 @@ export function ArticleForm({
         <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
           <button
             type="submit"
-            disabled={pending}
+            disabled={busy}
             className="min-h-[44px] rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 sm:min-h-0 sm:py-2"
           >
-            {pending
-              ? 'Menyimpan...'
-              : isEdit
-                ? 'Update Artikel'
-                : 'Simpan Artikel'}
+            {uploading
+              ? 'Mengunggah gambar...'
+              : pending
+                ? 'Menyimpan...'
+                : isEdit
+                  ? 'Update Artikel'
+                  : 'Simpan Artikel'}
           </button>
           <Link
             href="/admin/articles"

@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: 'File gambar wajib dikirim.' }, { status: 422 });
   }
 
-  const uploaded = await uploadImageFile(image, 'articles/content', { allowWebp: true });
+  const uploaded = await uploadImageFile(image, 'articles/content');
   if ('error' in uploaded) {
     return NextResponse.json({ message: uploaded.error }, { status: 422 });
   }

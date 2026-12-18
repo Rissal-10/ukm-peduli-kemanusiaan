@@ -29,9 +29,16 @@ Di dashboard project Vercel → **Settings → Environment Variables**, tambahka
 |---|---|---|
 | `DATABASE_URL` | **Wajib** | Connection string PostgreSQL dari Neon / Supabase |
 | `SESSION_SECRET` | **Wajib** | String acak panjang (minimal 32 karakter) untuk keamanan login |
-| `BLOB_READ_WRITE_TOKEN` | Opsional | Token dari Vercel Blob. Jika dikosongkan, gambar tetap aman tersimpan di PostgreSQL (`/api/media/[id]`) |
+| `R2_ACCOUNT_ID` | **Wajib (R2)** | Account ID Cloudflare R2 (dari dashboard R2) |
+| `R2_ACCESS_KEY_ID` | **Wajib (R2)** | Access Key ID S3-compatible Cloudflare R2 |
+| `R2_SECRET_ACCESS_KEY` | **Wajib (R2)** | Secret Access Key S3-compatible Cloudflare R2 |
+| `R2_BUCKET_NAME` | **Wajib (R2)** | Nama bucket R2 yang dibuat di Cloudflare |
+| `NEXT_PUBLIC_R2_PUBLIC_URL` | **Wajib (R2)** | Public URL bucket R2 (`https://pub-xxx.r2.dev`) — **tanpa** garis miring di akhir |
+| `BLOB_READ_WRITE_TOKEN` | Opsional (Fallback) | Token Vercel Blob. Dipakai hanya jika 5 variabel R2 di atas belum lengkap. |
 | `PORTAL_ANIMATION` | Opsional | `off`, `subtle` (default), `motion`, atau `expressive` |
 | `NEXT_PUBLIC_SITE_URL` | Opsional | Domain produksi Anda (otomatis terdeteksi dari `VERCEL_URL` jika kosong) |
+
+> **Catatan:** Jika 5 variabel R2 (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `NEXT_PUBLIC_R2_PUBLIC_URL`) diisi lengkap, upload gambar otomatis menggunakan Cloudflare R2 sebagai penyimpanan utama (gratis 10 GB, bandwidth egress Rp0). Jika salah satu kosong, sistem fallback ke Vercel Blob (jika token diisi) atau penyimpanan PostgreSQL (`/api/media/[id]`).
 
 ### 4. Buat Tabel Database & Isi Data Awal (Seed)
 Jalankan sekali dari komputer lokal (dengan `.env` berisi `DATABASE_URL` produksi yang sama):
