@@ -53,7 +53,15 @@ export default async function AdminDashboardPage() {
               <p className="text-xs text-gray-500 sm:text-sm">Total Artikel</p>
               <p className="text-2xl font-bold text-blue-600 sm:text-3xl">{totalArticles}</p>
             </div>
-            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">📰</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dashboard/total-artikel.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-8 w-8 shrink-0 rounded-lg object-contain sm:h-10 sm:w-10"
+              aria-hidden="true"
+            />
           </div>
         </div>
 
@@ -63,7 +71,15 @@ export default async function AdminDashboardPage() {
               <p className="text-xs text-gray-500 sm:text-sm">Artikel Dipublikasikan</p>
               <p className="text-2xl font-bold text-green-600 sm:text-3xl">{publishedArticles}</p>
             </div>
-            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">✅</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dashboard/artikel-dipublikasikan.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-8 w-8 shrink-0 rounded-lg object-contain sm:h-10 sm:w-10"
+              aria-hidden="true"
+            />
           </div>
         </div>
 
@@ -73,7 +89,15 @@ export default async function AdminDashboardPage() {
               <p className="text-xs text-gray-500 sm:text-sm">Artikel Draft</p>
               <p className="text-2xl font-bold text-yellow-600 sm:text-3xl">{draftArticles}</p>
             </div>
-            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">✏️</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dashboard/artikel-draft.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-8 w-8 shrink-0 rounded-lg object-contain sm:h-10 sm:w-10"
+              aria-hidden="true"
+            />
           </div>
         </div>
 
@@ -83,7 +107,15 @@ export default async function AdminDashboardPage() {
               <p className="text-xs text-gray-500 sm:text-sm">Kategori</p>
               <p className="text-2xl font-bold text-purple-600 sm:text-3xl">{totalCategories}</p>
             </div>
-            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">📂</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dashboard/kategori.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-8 w-8 shrink-0 rounded-lg object-contain sm:h-10 sm:w-10"
+              aria-hidden="true"
+            />
           </div>
         </div>
 
@@ -93,7 +125,15 @@ export default async function AdminDashboardPage() {
               <p className="text-xs text-gray-500 sm:text-sm">Total Komentar</p>
               <p className="text-2xl font-bold text-indigo-600 sm:text-3xl">{totalComments}</p>
             </div>
-            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">💬</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dashboard/total-komentar.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-8 w-8 shrink-0 rounded-lg object-contain sm:h-10 sm:w-10"
+              aria-hidden="true"
+            />
           </div>
         </div>
 
@@ -103,7 +143,15 @@ export default async function AdminDashboardPage() {
               <p className="text-xs text-gray-500 sm:text-sm">Komentar Pending</p>
               <p className="text-2xl font-bold text-red-600 sm:text-3xl">{pendingComments}</p>
             </div>
-            <span className="shrink-0 text-2xl sm:text-4xl" aria-hidden="true">⏳</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dashboard/komentar-pending.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-8 w-8 shrink-0 rounded-lg object-contain sm:h-10 sm:w-10"
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
@@ -113,7 +161,18 @@ export default async function AdminDashboardPage() {
         {/* Recent Articles */}
         <div className="rounded-lg bg-white shadow">
           <div className="border-b px-4 py-3.5 sm:px-6 sm:py-4">
-            <h3 className="text-base font-bold sm:text-lg">📝 Artikel Terbaru</h3>
+            <h3 className="flex items-center gap-2 text-base font-bold sm:text-lg">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/dashboard/total-artikel.png"
+                alt=""
+                width={24}
+                height={24}
+                className="h-5 w-5 shrink-0 rounded object-contain sm:h-6 sm:w-6"
+                aria-hidden="true"
+              />
+              <span>Artikel Terbaru</span>
+            </h3>
           </div>
           <div className="divide-y">
             {recentArticles.length > 0 ? (
@@ -158,7 +217,18 @@ export default async function AdminDashboardPage() {
         {/* Recent Comments */}
         <div className="rounded-lg bg-white shadow">
           <div className="border-b px-4 py-3.5 sm:px-6 sm:py-4">
-            <h3 className="text-base font-bold sm:text-lg">💬 Komentar Terbaru</h3>
+            <h3 className="flex items-center gap-2 text-base font-bold sm:text-lg">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/dashboard/total-komentar.png"
+                alt=""
+                width={24}
+                height={24}
+                className="h-5 w-5 shrink-0 rounded object-contain sm:h-6 sm:w-6"
+                aria-hidden="true"
+              />
+              <span>Komentar Terbaru</span>
+            </h3>
           </div>
           <div className="divide-y">
             {recentComments.length > 0 ? (
